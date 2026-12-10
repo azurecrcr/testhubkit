@@ -8,7 +8,6 @@ api_bp = Blueprint("api", __name__, url_prefix="/api")
 def _register_routes() -> None:
     from . import (
         admin_ai_quota_bonus,
-        api_intel,
         admin_daily_stats,
         auth,
         community,
@@ -32,7 +31,6 @@ def _register_routes() -> None:
         test_data_builder,
         text,
         toolkit_lock,
-        ui_automation,
     )
 
     media.register_routes(api_bp)
@@ -48,7 +46,6 @@ def _register_routes() -> None:
     jmeter_scenario.register_routes(api_bp)
     jmeter_scenario_catalog.register_routes(api_bp)
     jmeter_smoke_jtl.register_routes(api_bp)
-    ui_automation.register_routes(api_bp)
     feedback.register_routes(api_bp)
     builtin_ai.register_routes(api_bp)
     toolkit_lock.register_routes(api_bp)
@@ -60,7 +57,20 @@ def _register_routes() -> None:
     l5_bridge.register_routes(api_bp)
     admin_daily_stats.register_routes(api_bp)
     admin_ai_quota_bonus.register_routes(api_bp)
-    api_intel.register_routes(api_bp)
+
+    # 私有模块：开源仓不包含时跳过
+    try:
+        from . import ui_automation
+
+        ui_automation.register_routes(api_bp)
+    except ImportError:
+        pass
+    try:
+        from . import api_intel
+
+        api_intel.register_routes(api_bp)
+    except ImportError:
+        pass
 
 
 _register_routes()
