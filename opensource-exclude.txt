@@ -1,0 +1,55 @@
+# 不开源模块清单（本地/正式站保留，Git 不跟踪）
+# Web UI 自动化、接口智能为商业核心，暂不公开。
+
+# --- Web UI 自动化 ---
+core/services/ui_automation/
+core/blueprints/api/ui_automation.py
+core/config/omniflow.py
+core/config/omniflow_storage.py
+core/config/mcp_agent.py
+deploy/mcp-agent/
+deploy/playwright-mcp/
+templates/omniflow_hub.html
+templates/omniflow_history.html
+templates/partials/tools/omniflow_stash_ui.html
+static/js/ui_automation*
+static/js/uia_*
+static/js/hf_uia_*
+static/css/ui_automation*
+static/css/uia_*
+static/images/ui-automation/
+scripts/deploy_ui_automation*
+scripts/setup_omniflow*
+scripts/*uia*
+docs/UIA_*
+
+# --- 接口智能 ---
+core/services/api_intel/
+core/blueprints/api/api_intel*.py
+core/config/api_intel.py
+core/jobs/api_intel_schedule_runner.py
+templates/api_intel*
+static/js/api_intel/
+static/css/api_intel/
+static/images/api-intel/
+static/edge_agent_pack/
+docs/API_INTEL_*
+scripts/api_intel/
+api_intel_l5_overview.js
+
+# --- 密钥 / 运行产物（任何开源都不提交）---
+uploads/
+data/
+.env
+deploy/certs/
+deploy/nginx-logs/
+**/daemon.env
+**/daemon-uia.env
+**/server.env
+docker-compose.yml
+**/node_modules/
+**/.playwright-mcp/
+_bak_*/
+*.bak
+*.bak_*
+*.orig

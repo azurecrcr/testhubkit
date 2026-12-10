@@ -1,0 +1,834 @@
+/* Legal docs v3 — scoped ONLY to body.legal-doc-page (isolated from product UI) */
+@import url("https://fonts.bunny.net/css?family=fraunces:600,700|manrope:500,600,700,800|noto-sans-sc:400,500,600,700&display=swap");
+
+:root {
+  --ld-sky-0: #eef5fb;
+  --ld-sky-1: #e3eff9;
+  --ld-ink: #132f46;
+  --ld-ink-soft: #3a5870;
+  --ld-mute: #6a8398;
+  --ld-line: rgba(74, 140, 196, 0.2);
+  --ld-card: #ffffff;
+  --ld-accent: #3a8fd6;
+  --ld-accent-deep: #246fab;
+  --ld-radius: 20px;
+  --ld-font: "Manrope", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ld-display: "Fraunces", "Manrope", "Noto Sans SC", serif;
+}
+
+body.legal-doc-page {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ld-ink);
+  font-family: var(--ld-font);
+  background:
+    radial-gradient(900px 420px at 10% -5%, rgba(120, 188, 236, 0.42), transparent 60%),
+    radial-gradient(760px 380px at 92% 4%, rgba(170, 214, 245, 0.48), transparent 58%),
+    radial-gradient(700px 500px at 50% 100%, rgba(210, 232, 248, 0.55), transparent 65%),
+    linear-gradient(180deg, #e8f2fa 0%, var(--ld-sky-0) 38%, #f6fafe 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.legal-doc-page--privacy {
+  background:
+    radial-gradient(860px 400px at 86% -8%, rgba(110, 180, 228, 0.4), transparent 58%),
+    radial-gradient(720px 360px at 6% 12%, rgba(176, 216, 244, 0.5), transparent 55%),
+    linear-gradient(180deg, #e6f1f9 0%, #f2f8fc 46%, #f7fbfe 100%);
+}
+
+body.legal-doc-page .legal-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 80;
+  background: linear-gradient(90deg, #5bb0ea, #2f7ec4);
+  box-shadow: 0 0 12px rgba(59, 143, 212, 0.45);
+  pointer-events: none;
+}
+
+body.legal-doc-page .legal-atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+body.legal-doc-page .legal-atmosphere__grid {
+  position: absolute;
+  inset: -25% -12%;
+  opacity: 0.7;
+  background-image:
+    linear-gradient(rgba(59, 143, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 143, 212, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 68% 52% at 50% 18%, #000 15%, transparent 72%);
+  animation: ld-grid-drift 30s linear infinite;
+}
+
+body.legal-doc-page .legal-atmosphere__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(22px);
+  opacity: 0.5;
+}
+
+body.legal-doc-page .legal-atmosphere__orb--a {
+  width: 300px;
+  height: 300px;
+  left: -70px;
+  top: 16%;
+  background: radial-gradient(circle, rgba(120, 190, 240, 0.58), transparent 70%);
+  animation: ld-float-a 18s ease-in-out infinite;
+}
+
+body.legal-doc-page .legal-atmosphere__orb--b {
+  width: 360px;
+  height: 360px;
+  right: -90px;
+  top: 40%;
+  background: radial-gradient(circle, rgba(160, 210, 245, 0.52), transparent 70%);
+  animation: ld-float-b 22s ease-in-out infinite;
+}
+
+@keyframes ld-grid-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(44px); }
+}
+@keyframes ld-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(16px, 22px, 0); }
+}
+@keyframes ld-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-20px, -14px, 0); }
+}
+@keyframes ld-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.legal-doc-page > .hf-global-nav,
+body.legal-doc-page > header,
+body.legal-doc-page > nav.hf-nav,
+body.legal-doc-page .legal-doc-wrap,
+body.legal-doc-page > footer,
+body.legal-doc-page .hf-site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+body.legal-doc-page .legal-doc-wrap {
+  flex: 1 0 auto;
+  width: min(100% - 2rem, 70rem);
+  margin: 0 auto;
+  padding: 1.35rem 0 3.25rem;
+  animation: ld-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Match prompt-library .hf-prompt-hero box: max-w-6xl width parent, aspect 1920/337, radius 24px */
+body.legal-doc-page .legal-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1920 / 337;
+  min-height: 0;
+  margin-bottom: 1.25rem;
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  border-radius: 24px; /* Tailwind rounded-3xl */
+  border: 1px solid rgba(148, 196, 232, 0.35);
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 244, 253, 0.82) 42%, rgba(198, 226, 248, 0.72) 100%);
+  box-shadow:
+    0 1px 2px rgba(36, 111, 173, 0.06),
+    0 10px 28px -12px rgba(36, 111, 173, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+}
+
+body.legal-doc-page .legal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 48% 42% at 0% 100%, rgba(176, 216, 244, 0.35) 0%, transparent 52%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.legal-doc-page .legal-hero::after {
+  display: none;
+}
+
+body.legal-doc-page .legal-hero__top {
+  position: absolute;
+  z-index: 2;
+  top: clamp(0.85rem, 2vw, 1.25rem);
+  left: clamp(1.25rem, 3.2vw, 2.5rem);
+  right: clamp(1.25rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+body.legal-doc-page .legal-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  padding-top: 1.6rem; /* clear absolute top row */
+}
+
+body.legal-doc-page .legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ld-accent-deep);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+body.legal-doc-page .legal-back:hover {
+  color: var(--ld-ink);
+  transform: translateX(-2px);
+}
+
+/* Match prompt-library .hf-chip EXACT box: 32px tall, pad 6/14, 12px/600 */
+body.legal-doc-page .legal-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  gap: 0.5rem !important; /* Tailwind gap-2 */
+  box-shadow: none !important;
+}
+
+body.legal-doc-page .legal-switch a,
+body.legal-doc-page .legal-switch a:link,
+body.legal-doc-page .legal-switch a:visited {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  margin: 0 !important;
+  padding: 6px 14px !important; /* .hf-chip: 0.375rem 0.875rem */
+  border-radius: 9999px !important;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+  color: #334155 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  letter-spacing: normal !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body.legal-doc-page .legal-switch a:hover {
+  color: #1e3a5f !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(47, 126, 196, 0.4) !important;
+}
+
+body.legal-doc-page .legal-switch a.is-current,
+body.legal-doc-page .legal-switch a[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(135deg, #57a8e4, #2f7ec4) !important;
+  border-color: transparent !important;
+  box-shadow: 0 2px 8px -2px rgba(47, 126, 196, 0.45) !important;
+  pointer-events: none !important;
+}
+
+body.legal-doc-page .legal-eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem; /* ~ text-xs */
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ld-accent-deep);
+}
+
+body.legal-doc-page .legal-doc-title {
+  margin: 0;
+  max-width: none;
+  font-family: var(--ld-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem); /* ~ text-2xl..4xl like prompt hero */
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ld-ink);
+}
+
+body.legal-doc-page .legal-doc-title span {
+  display: inline-block;
+  background: linear-gradient(120deg, #184868 0%, #3a8fd6 52%, #184868 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.legal-doc-page .legal-doc-lead {
+  margin: 0.55rem 0 0;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ld-mute);
+  font-weight: 500;
+}
+
+/* dates sit under the banner, not inside aspect-ratio box */
+body.legal-doc-page .legal-doc-meta {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+}
+
+body.legal-doc-page .legal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--ld-ink-soft);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--ld-line);
+}
+
+body.legal-doc-page .legal-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ld-accent);
+  box-shadow: 0 0 0 3px rgba(59, 143, 212, 0.18);
+}
+
+body.legal-doc-page .legal-shell {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+body.legal-doc-page .legal-toc {
+  position: sticky;
+  top: 5.25rem;
+  padding: 1rem 0.9rem;
+  border-radius: var(--ld-radius);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 34px -26px rgba(42, 111, 173, 0.5);
+  backdrop-filter: blur(10px);
+  max-height: calc(100vh - 6.5rem);
+  overflow: auto;
+}
+
+body.legal-doc-page .legal-toc__label {
+  margin: 0 0 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 780;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ld-mute);
+}
+
+body.legal-doc-page .legal-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.12rem;
+  counter-reset: ld-toc;
+}
+
+body.legal-doc-page .legal-toc li { counter-increment: ld-toc; }
+
+body.legal-doc-page .legal-toc a {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.35rem;
+  align-items: start;
+  text-decoration: none;
+  color: var(--ld-ink-soft);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.35;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.6rem;
+  border-left: 2px solid transparent;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+body.legal-doc-page .legal-toc a::before {
+  content: counter(ld-toc, decimal-leading-zero);
+  color: var(--ld-mute);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  padding-top: 0.08rem;
+}
+
+body.legal-doc-page .legal-toc a:hover,
+body.legal-doc-page .legal-toc a.is-active {
+  color: var(--ld-accent-deep);
+  background: rgba(232, 243, 252, 0.95);
+  border-left-color: var(--ld-accent);
+}
+
+body.legal-doc-page .legal-toc a.is-active::before { color: var(--ld-accent-deep); }
+
+body.legal-doc-page .legal-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 253, 255, 0.96));
+  border: 1px solid rgba(205, 226, 242, 0.95);
+  border-radius: calc(var(--ld-radius) + 4px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 24px 56px -36px rgba(36, 96, 150, 0.45);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+body.legal-doc-page .legal-doc-body {
+  font-size: 0.96rem;
+  line-height: 1.84;
+  color: var(--ld-ink-soft);
+}
+
+body.legal-doc-page .legal-doc-body > p:first-of-type {
+  font-size: 1.04rem;
+  color: var(--ld-ink);
+  font-weight: 550;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.1rem;
+  border-radius: 0.95rem;
+  background: linear-gradient(135deg, rgba(236, 246, 253, 0.95), rgba(255, 255, 255, 0.7));
+  border: 1px solid rgba(186, 216, 240, 0.55);
+}
+
+body.legal-doc-page .legal-doc-body h2 {
+  margin: 1.75rem 0 0.8rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 0.95rem;
+  font-size: 1.03rem;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--ld-ink);
+  background: linear-gradient(90deg, rgba(228, 241, 251, 0.98), rgba(255, 255, 255, 0));
+  border-left: 3px solid var(--ld-accent);
+  box-shadow: 0 8px 18px -16px rgba(42, 111, 173, 0.35);
+  scroll-margin-top: 5.5rem;
+}
+
+body.legal-doc-page .legal-doc-body h2:first-of-type { margin-top: 0.2rem; }
+
+body.legal-doc-page .legal-doc-body p,
+body.legal-doc-page .legal-doc-body ul,
+body.legal-doc-page .legal-doc-body ol {
+  margin: 0 0 0.82rem;
+}
+
+body.legal-doc-page .legal-doc-body ul,
+body.legal-doc-page .legal-doc-body ol {
+  padding-left: 1.15rem;
+}
+
+body.legal-doc-page .legal-doc-body li {
+  margin: 0.34rem 0;
+  padding-left: 0.12rem;
+}
+
+body.legal-doc-page .legal-doc-body li::marker { color: var(--ld-accent); }
+
+body.legal-doc-page .legal-doc-body strong {
+  color: var(--ld-ink);
+  font-weight: 720;
+}
+
+body.legal-doc-page .legal-doc-note {
+  margin: 1.65rem 0 0;
+  padding: 1rem 1.05rem;
+  border-radius: 1rem;
+  border: 1px dashed rgba(59, 143, 212, 0.38);
+  background: linear-gradient(135deg, rgba(237, 246, 253, 0.98), rgba(255, 255, 255, 0.84));
+  font-size: 0.8125rem;
+  color: var(--ld-mute);
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  body.legal-doc-page .legal-shell { grid-template-columns: 1fr; }
+  body.legal-doc-page .legal-toc {
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+  body.legal-doc-page .legal-doc-title { max-width: none; }
+}
+
+@media (max-width: 640px) {
+  body.legal-doc-page .legal-doc-wrap {
+    width: min(100% - 1.2rem, 70rem);
+    padding-top: 0.85rem;
+  }
+  body.legal-doc-page .legal-hero {
+    aspect-ratio: auto;
+    min-height: 9.5rem;
+    padding: 1.1rem 1rem 1.15rem;
+  }
+  body.legal-doc-page .legal-hero__copy { padding-top: 2.1rem; }
+  body.legal-doc-page .legal-switch { width: 100% !important; }
+  body.legal-doc-page .legal-switch a {
+    flex: 1 1 auto !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+  }
+}
+
+
+/* LEGAL_LAYOUT_EDGE_LEFT_WIDE_V11
+   - Article stays wide (~56rem), centered
+   - TOC fixed flush to left screen edge
+   - Syncs with page scroll via position:fixed (stays in viewport)
+   - Progress bar remains unrelated chrome
+*/
+html:has(body.legal-doc-page) {
+  overflow-x: hidden !important;
+  overflow-y: scroll !important;
+  scrollbar-gutter: stable;
+  background-color: #e8f2fa !important;
+  background-image:
+    radial-gradient(900px 420px at 10% -5%, rgba(120, 188, 236, 0.42), transparent 60%),
+    radial-gradient(760px 380px at 92% 4%, rgba(170, 214, 245, 0.48), transparent 58%),
+    linear-gradient(180deg, #e8f2fa 0%, #eef5fb 40%, #f6fafe 100%) !important;
+  background-attachment: fixed !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 140, 196, 0.58) rgba(232, 243, 252, 0.9);
+}
+html:has(body.legal-doc-page.legal-doc-page--privacy) {
+  background-color: #e6f1f9 !important;
+  background-image:
+    radial-gradient(860px 400px at 86% -8%, rgba(110, 180, 228, 0.4), transparent 58%),
+    radial-gradient(720px 360px at 6% 12%, rgba(176, 216, 244, 0.5), transparent 55%),
+    linear-gradient(180deg, #e6f1f9 0%, #f2f8fc 46%, #f7fbfe 100%) !important;
+  background-attachment: fixed !important;
+}
+html:has(body.legal-doc-page)::-webkit-scrollbar { width: 11px; }
+html:has(body.legal-doc-page)::-webkit-scrollbar-track { background: #eef6fc; }
+html:has(body.legal-doc-page)::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6bb4e8, #2f7ec4);
+  border-radius: 999px;
+  border: 2px solid #e8f3fb;
+}
+
+body.legal-doc-page {
+  overflow: visible !important;
+  background: transparent !important;
+  min-height: 100vh;
+  height: auto !important;
+  max-height: none !important;
+}
+
+body.legal-doc-page .legal-atmosphere {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+/* Single centered article column; TOC is out-of-flow on the left edge */
+body.legal-doc-page .legal-page-frame {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 1.25rem 1rem 3rem !important;
+  box-sizing: border-box !important;
+}
+
+/* Flush left + vertically centered in the viewport.
+   IMPORTANT: do NOT use the inset shorthand here — it overrides top:50%. */
+body.legal-doc-page .legal-toc {
+  position: fixed !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 12.75rem !important;
+  max-width: 12.75rem !important;
+  max-height: min(70vh, calc(100vh - 6.5rem)) !important;
+  margin: 0 !important;
+  padding: 0.85rem 0.55rem 0.85rem 0.55rem !important;
+  box-sizing: border-box !important;
+  z-index: 20 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  display: block !important;
+}
+
+body.legal-doc-page .legal-toc__label {
+  text-align: center !important;
+}
+
+body.legal-doc-page .legal-doc-wrap {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 72rem !important; /* match prompt max-w-6xl */
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  z-index: 1 !important;
+}
+
+body.legal-doc-page .legal-shell {
+  display: contents !important;
+}
+
+body.legal-doc-page .legal-panel,
+body.legal-doc-page .legal-doc-body {
+  overflow: visible !important;
+}
+
+body.legal-doc-page .legal-backtop {
+  position: fixed !important;
+  right: 1.25rem !important;
+  bottom: 1.35rem !important;
+  z-index: 70 !important;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  border: 1px solid rgba(74, 140, 196, 0.28) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg, #ffffff, #eaf4fc) !important;
+  color: #246fab !important;
+  box-shadow: 0 12px 28px -16px rgba(36, 96, 150, 0.55) !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+body.legal-doc-page .legal-backtop.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+body.legal-doc-page .legal-backtop:hover {
+  background: linear-gradient(145deg, #f7fbfe, #dceefb) !important;
+}
+
+body.legal-doc-page .legal-progress {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 80 !important;
+}
+
+@media (max-width: 1100px) {
+  body.legal-doc-page .legal-page-frame {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    width: 100% !important;
+  }
+  body.legal-doc-page .legal-toc {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    margin-bottom: 0.85rem !important;
+    padding: 1rem 0.9rem !important;
+  }
+  body.legal-doc-page .legal-doc-wrap {
+    max-width: 100% !important;
+  }
+}
+
+/* LEGAL_SCROLLPORT_BELOW_NAV_V22
+   Legal pages only: nav keeps its own height; scrollbar lives in #legal-scroll-shell
+   (remaining viewport below .hf-gnav). Does not change global scroll on other pages.
+*/
+html:has(body.legal-doc-page) {
+  height: 100% !important;
+  overflow: hidden !important; /* no full-page scrollbar covering nav */
+  scrollbar-gutter: auto !important;
+}
+
+body.legal-doc-page {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Nav: own band at top — not inside the scrollport */
+body.legal-doc-page > .hf-gnav,
+body.legal-doc-page > header.hf-gnav {
+  flex: 0 0 auto !important;
+  position: relative !important; /* already above scroll; no sticky needed */
+  top: auto !important;
+  z-index: 100 !important;
+}
+
+/* Remaining height = scrollport (scrollbar starts under nav) */
+body.legal-doc-page #legal-scroll-shell.legal-scroll-shell {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  z-index: 1 !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 140, 196, 0.58) rgba(232, 243, 252, 0.9);
+}
+body.legal-doc-page #legal-scroll-shell.legal-scroll-shell::-webkit-scrollbar {
+  width: 11px;
+}
+body.legal-doc-page #legal-scroll-shell.legal-scroll-shell::-webkit-scrollbar-track {
+  background: #eef6fc;
+}
+body.legal-doc-page #legal-scroll-shell.legal-scroll-shell::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6bb4e8, #2f7ec4);
+  border-radius: 999px;
+  border: 2px solid #e8f3fb;
+}
+
+/* Progress sits at top of the scrollport (under nav), not over nav */
+body.legal-doc-page #legal-scroll-shell > .legal-progress {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 40 !important;
+  height: 3px !important;
+}
+
+/* Atmosphere / fixed chrome still viewport-bound */
+body.legal-doc-page .legal-atmosphere {
+  position: fixed !important;
+}
+
+/* TOC remains viewport-fixed & vertically centered in the band below nav */
+body.legal-doc-page .legal-toc {
+  top: calc(50% + 1.75rem) !important; /* slight bias below nav mid */
+  max-height: min(70vh, calc(100vh - 7.5rem)) !important;
+}
+
+/* LEGAL_NAV_END_WIDTH_FIX_V23
+   Legal pages only — keep global .hf-gnav unchanged.
+   Cause: body overflow:hidden + .hf-gnav__end min-width:0 flex-shrink clips avatar/badge.
+*/
+body.legal-doc-page > .hf-gnav,
+body.legal-doc-page > header.hf-gnav {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+}
+
+body.legal-doc-page > .hf-gnav .hf-gnav__inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  /* keep avatar + message badge fully inside; badge sits at right:-0.28rem */
+  padding-left: 1rem !important;
+  padding-right: 1.25rem !important;
+}
+
+/* Prefer shrinking the center mega menus, never the right action cluster */
+body.legal-doc-page > .hf-gnav .hf-gnav__desk {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+body.legal-doc-page > .hf-gnav .hf-gnav__start {
+  flex-shrink: 0 !important;
+}
+
+body.legal-doc-page > .hf-gnav .hf-gnav__end,
+body.legal-doc-page > .hf-gnav .hf-gnav__actions,
+body.legal-doc-page > .hf-gnav .hf-gnav__auth-slot,
+body.legal-doc-page > .hf-gnav .hf-gnav__user-box,
+body.legal-doc-page > .hf-gnav .hf-gnav__user-menu {
+  flex-shrink: 0 !important;
+  min-width: auto !important;
+  overflow: visible !important;
+}
+
+body.legal-doc-page > .hf-gnav .hf-gnav__user-menu-btn,
+body.legal-doc-page > .hf-gnav .hf-gnav__user-menu-avatar,
+body.legal-doc-page > .hf-gnav .hf-gnav__messages,
+body.legal-doc-page > .hf-gnav .hf-gnav__messages-badge {
+  flex-shrink: 0 !important;
+}
+
+body.legal-doc-page > .hf-gnav .hf-gnav__user-menu-avatar {
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  max-width: none !important;
+  border-radius: 999px !important;
+  object-fit: cover !important;
+}
+
+/* Match shell scrollbar gutter so nav right edge aligns with content column */
+body.legal-doc-page > .hf-gnav {
+  padding-right: 0 !important;
+}
+body.legal-doc-page #legal-scroll-shell.legal-scroll-shell {
+  scrollbar-gutter: stable;
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block page_title %}{{ hf_site_brand_title }}{% endblock %}</title>
+    {% include 'partials/hf_favicon.html' %}
+    <script src="{{ url_for('static', filename='js/hf_fetch_coalesce.js') }}?v=20260811perf1"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hf_nav_scroll_shell.css') }}?v=20261210scroll30">
+    {% block head %}{% endblock %}
+</head>
+<body class="hf-nav-scroll-page{% block nav_scroll_mode %}{% endblock %} {% block body_class %}{% endblock %}">
+{% block chrome_nav %}{% include 'partials/toolkit_header.html' %}{% endblock %}
+{% block page_bg %}{% endblock %}
+<div id="hf-page-scroll-shell" class="hf-page-scroll-shell">
+{% block body %}{% endblock %}
+{% block site_footer %}{% include 'partials/hf_site_footer.html' %}{% endblock %}
+</div><!-- /hf-page-scroll-shell -->
+{% block after_shell %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>
